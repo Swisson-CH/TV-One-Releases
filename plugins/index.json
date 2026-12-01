@@ -205,6 +205,57 @@
         }
       ],
       "sha256": "66454a5ba63834a2d256ce9889a59963d3f048aeed52120cfdb9e02de9d56b7c"
+    },
+    {
+      "id": "einthusan",
+      "name": "Einthusan",
+      "version": 1,
+      "script": "einthusan.js",
+      "description": "Filmkatalog von Einthusan (mit schriftlicher Erlaubnis) direkt in TV-One: Listen, Suche und Wiedergabe im eigenen Player.",
+      "settings": [
+        {
+          "key": "lang",
+          "label": "Sprache",
+          "type": "choice",
+          "default": "tamil",
+          "options": [
+            {
+              "value": "tamil",
+              "label": "Tamil"
+            },
+            {
+              "value": "hindi",
+              "label": "Hindi"
+            },
+            {
+              "value": "telugu",
+              "label": "Telugu"
+            },
+            {
+              "value": "malayalam",
+              "label": "Malayalam"
+            },
+            {
+              "value": "kannada",
+              "label": "Kannada"
+            },
+            {
+              "value": "bengali",
+              "label": "Bengali"
+            },
+            {
+              "value": "marathi",
+              "label": "Marathi"
+            },
+            {
+              "value": "punjabi",
+              "label": "Punjabi"
+            }
+          ],
+          "hint": "Bestimmt, welcher Einthusan-Katalog angezeigt wird."
+        }
+      ],
+      "sha256": "72cd1c16e8c72ec6eb58676b8f51ae1f3b51f90b282d5c50cf63d139bc33f935"
     }
   ]
 }
