@@ -256,6 +256,22 @@
         }
       ],
       "sha256": "1da0291d79f60a24cfd92d904e79ccfa321d2d5ce7a320e3540376a04394c487"
+    },
+    {
+      "id": "tamildhool",
+      "name": "Tamil Dhool",
+      "version": 4,
+      "script": "tamildhool.js",
+      "description": "Tamilische Serien und Shows von Sun TV, Vijay TV, Zee Tamil und Sony Vizha (mit schriftlicher Erlaubnis) direkt in TV-One: Programme, Neueste Folgen, Suche und Wiedergabe im eigenen Player.",
+      "sha256": "bdd909f0be5400339930caf4db037aff003357cbd899da4d778cd0c167e68d0c"
+    },
+    {
+      "id": "tamilgun",
+      "name": "TamilGun",
+      "version": 2,
+      "script": "tamilgun.js",
+      "description": "Tamilische Filme und Serien von TamilGun (mit schriftlicher Erlaubnis): Kategorien, Suche und Wiedergabe im eigenen Player.",
+      "sha256": "885ce375b9aacafbb3a65779384debca17e1ec96e5bf5e6e4ee3b77f586762db"
     }
   ]
 }
