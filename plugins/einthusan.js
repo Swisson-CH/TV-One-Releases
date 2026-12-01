@@ -69,11 +69,57 @@ function etList(id, lang) {
   return items;
 }
 
-function etWatchPage(id) {
+// Einthusan verschlüsselt die Stream-Links leicht (Base64 mit vertauschten Zeichen).
+var B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+function etB64Decode(text) {
+  var out = "";
+  var bits = 0, value = 0;
+  for (var i = 0; i < text.length; i++) {
+    var index = B64.indexOf(text.charAt(i));
+    if (index < 0) continue;
+    value = (value << 6) | index;
+    bits += 6;
+    if (bits >= 8) {
+      bits -= 8;
+      out += String.fromCharCode((value >> bits) & 0xff);
+    }
+  }
+  return out;
+}
+
+function etB64Encode(text) {
+  var out = "";
+  for (var i = 0; i < text.length; i += 3) {
+    var a = text.charCodeAt(i), b = text.charCodeAt(i + 1), c = text.charCodeAt(i + 2);
+    out += B64.charAt(a >> 2) + B64.charAt(((a & 3) << 4) | ((b || 0) >> 4));
+    out += i + 1 < text.length ? B64.charAt(((b & 15) << 2) | ((c || 0) >> 6)) : "=";
+    out += i + 2 < text.length ? B64.charAt(c & 63) : "=";
+  }
+  return out;
+}
+
+function etDecrypt(value) {
+  var text = String(value);
+  return JSON.parse(etB64Decode(text.slice(0, 10) + text.slice(text.length - 1) + text.slice(12, text.length - 1)));
+}
+
+function etEncrypt(object) {
+  var text = etB64Encode(JSON.stringify(object));
+  return text.slice(0, 10) + "xy" + text.slice(11) + text.slice(10, 11);
+}
+
+
+function etMovie(id) {
   var movie = /^movie:([a-z]{3,12}):([A-Za-z0-9]{1,12})$/.exec(id);
   if (!movie || !ET_LANGS[movie[1]]) throw new Error("Ungültige Einthusan-Film-ID.");
-  var url = ET + "/movie/watch/" + movie[2] + "/?lang=" + movie[1];
-  return { url: url, html: http.get(url, ET_HEADERS) };
+  return { lang: movie[1], code: movie[2], path: "/movie/watch/" + movie[2] + "/?lang=" + movie[1] };
+}
+
+function etWatchPage(id) {
+  var movie = etMovie(id);
+  var url = ET + movie.path;
+  return { url: url, movie: movie, html: http.sessionGet(url, ET_HEADERS) };
 }
 
 var plugin = {
@@ -101,11 +147,27 @@ var plugin = {
   streams: function (id) {
     var page = etWatchPage(id);
     var player = /<section\b[^>]*id="UIVideoPlayer"[^>]*>/i.exec(page.html);
-    if (!player) throw new Error("Einthusan stellt für diesen Film keinen Player bereit (evtl. gesperrt oder Anmeldung nötig).");
-    var headers = { Referer: page.url, "User-Agent": ET_HEADERS["User-Agent"] };
+    var pageId = /<html\b[^>]*data-pageid="([^"]*)"/i.exec(page.html);
+    var pings = player ? media.attr(player[0], "data-ejpingables") : "";
+    if (!player || !pageId || !pings) {
+      throw new Error("Einthusan stellt für diesen Film keinen Player bereit (evtl. gesperrt oder Anmeldung nötig).");
+    }
+    var token = String(pageId[1]).replace(/&#43;/g, "+");
+    // Wie die Website: Ping-Ergebnis melden, Einthusan antwortet mit den echten Stream-Links
+    var reply = JSON.parse(http.sessionPost(ET + "/ajax" + page.movie.path, {
+      "User-Agent": ET_HEADERS["User-Agent"], Referer: page.url,
+      "X-Requested-With": "XMLHttpRequest", Accept: "application/json, text/javascript, */*; q=0.01"
+    }, {
+      xEvent: "UIVideoPlayer.PingOutcome",
+      xJson: JSON.stringify({ EJOutcomes: etEncrypt(etDecrypt(pings)), NativeHLS: true }),
+      arcVersion: "12", appVersion: "365", tabID: token + "123", "gorilla.csrf.Token": token
+    }));
+    var links = reply && reply.Data && reply.Data.EJLinks ? etDecrypt(reply.Data.EJLinks) : null;
+    if (!links) throw new Error("Einthusan hat keine Stream-Links geliefert.");
+    var headers = { Referer: ET + "/", "User-Agent": ET_HEADERS["User-Agent"] };
     var streams = [];
-    var hls = media.direct(media.attr(player[0], "data-hls-link"), headers, "application/x-mpegURL");
-    var mp4 = media.direct(media.attr(player[0], "data-mp4-link"), headers, "video/mp4");
+    var hls = media.direct(links.HLSLink, headers, "application/x-mpegURL");
+    var mp4 = media.direct(links.MP4Link, headers, "video/mp4");
     if (hls) { hls.title = "HLS"; streams.push(hls); }
     if (mp4) { mp4.title = "MP4"; streams.push(mp4); }
     if (!streams.length) throw new Error("Einthusan hat für diesen Film keinen abspielbaren Stream geliefert.");

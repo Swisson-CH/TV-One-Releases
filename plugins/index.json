@@ -209,7 +209,7 @@
     {
       "id": "einthusan",
       "name": "Einthusan",
-      "version": 1,
+      "version": 2,
       "script": "einthusan.js",
       "description": "Filmkatalog von Einthusan (mit schriftlicher Erlaubnis) direkt in TV-One: Listen, Suche und Wiedergabe im eigenen Player.",
       "settings": [
@@ -255,7 +255,7 @@
           "hint": "Bestimmt, welcher Einthusan-Katalog angezeigt wird."
         }
       ],
-      "sha256": "72cd1c16e8c72ec6eb58676b8f51ae1f3b51f90b282d5c50cf63d139bc33f935"
+      "sha256": "1da0291d79f60a24cfd92d904e79ccfa321d2d5ce7a320e3540376a04394c487"
     }
   ]
 }
