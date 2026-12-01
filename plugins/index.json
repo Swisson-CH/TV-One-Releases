@@ -268,10 +268,10 @@
     {
       "id": "tamilgun",
       "name": "TamilGun",
-      "version": 2,
+      "version": 3,
       "script": "tamilgun.js",
       "description": "Tamilische Filme und Serien von TamilGun (mit schriftlicher Erlaubnis): Kategorien, Suche und Wiedergabe im eigenen Player.",
-      "sha256": "885ce375b9aacafbb3a65779384debca17e1ec96e5bf5e6e4ee3b77f586762db"
+      "sha256": "47a333da156e147a53d83037972ca50e613ae80eff101ddcfb87ff4775031771"
     }
   ]
 }

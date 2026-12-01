@@ -115,7 +115,7 @@ var plugin = {
             if (options[k].isEmbed || !options[k].sourceUrl) continue;
             var hls = media.direct(options[k].sourceUrl, { Referer: one[1] + "/", "User-Agent": TG_HEADERS["User-Agent"] },
               /\.m3u8/i.test(options[k].sourceUrl) ? "application/x-mpegURL" : undefined);
-            if (hls) { hls.title = "Player " + (i + 1) + (options.length > 1 ? " · " + options[k].label : ""); streams.push(hls); }
+            if (hls) { hls.preferHighestQuality = true; hls.title = "Player " + (i + 1) + (options.length > 1 ? " · " + options[k].label : ""); streams.push(hls); }
           }
           continue;
         }
@@ -128,6 +128,7 @@ var plugin = {
           list = direct ? [direct] : [];
         }
         for (var j = 0; list && j < list.length; j++) {
+          list[j].preferHighestQuality = true;
           list[j].title = "Player " + (i + 1);
           streams.push(list[j]);
         }
