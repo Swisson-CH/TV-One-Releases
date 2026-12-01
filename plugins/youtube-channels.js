@@ -19,7 +19,12 @@ var PACKAGES = {
   tamil: [
     "UCBnxEdpoZwstJqC1yZpOjRA", // Sun TV
     "UCvrhwpnp2DHYQ1CbXby9ypQ", // Vijay Television
-    "UC0SIHdEcfg4BsM8X5tixwHQ"  // Kalaignar TV
+    "UC0SIHdEcfg4BsM8X5tixwHQ", // Kalaignar TV
+    "UC_wIGmvdyAQLtl-U2nHV9rg", // Zee Tamil
+    "UCo6XUuu19Kh1WCorvh-3vQA", // Raj Television
+    "UC8Z-VjXBtDJTvq6aqkIskPg", // Polimer News
+    "UCmyKnNRH0wH-r8I-ceP-dsg", // Puthiya Thalaimurai
+    "UC-JFyL0zDFOsPMpuWu39rPA"  // Thanthi TV
   ],
   schweiz: [
     "UCVuR4hBxX3zWY_xUCZeIc3A", // SRF – Schweizer Radio und Fernsehen

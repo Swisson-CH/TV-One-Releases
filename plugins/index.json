@@ -20,10 +20,10 @@
     {
       "id": "tamil-youtube",
       "name": "Tamilische Filme und Serien",
-      "version": 4,
+      "version": 5,
       "script": "tamil-youtube.js",
-      "description": "Ayngaran und VikatanTV auf YouTube, direkt in TV-One. Der offizielle Einthusan-Filmkatalog öffnet sich im Vollbild in der App.",
-      "sha256": "0e81e505f8efec7049c5035a70677e02150b5d19206c24fb6457ae193f776495"
+      "description": "Ayngaran und VikatanTV auf YouTube, direkt in TV-One.",
+      "sha256": "37b951fec24b0b09591fe5106a3994fd5fb283ad7c26e673550b1fd8bb403c85"
     },
     {
       "id": "demo-open-movies",
@@ -138,13 +138,13 @@
     {
       "id": "youtube-channels",
       "name": "YouTube-Kanäle",
-      "version": 3,
+      "version": 4,
       "script": "youtube-channels.js",
       "description": "Neueste Videos offizieller Kanäle (Tamilisch, Schweiz, Deutschland – je ein Schalter); Wiedergabe in der YouTube-App.",
       "settings": [
         {
           "key": "tamil",
-          "label": "Tamilisch: Sun TV, Vijay Television, Kalaignar TV",
+          "label": "Tamilisch: Sun TV, Vijay, Kalaignar, Zee Tamil, Raj TV, Polimer, Puthiya Thalaimurai, Thanthi TV",
           "type": "toggle",
           "default": "true"
         },
@@ -165,7 +165,7 @@
           "label": "Weitere Kanal-IDs (UC…, mit Komma getrennt)"
         }
       ],
-      "sha256": "397a4119c6bc013a06ab80fadf1d32cbbe33b697e8e389937dac1b5f35d6813e"
+      "sha256": "6f43ef44f36730eea25be39c7d94c325fd3072cb1bc25158baae67d5be62aade"
     },
     {
       "id": "deccan-delight",
