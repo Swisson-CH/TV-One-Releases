@@ -4,8 +4,8 @@ var EINTHUSAN_ITEM = {
   id: "tamil-einthusan",
   title: "Einthusan – Tamil",
   type: "video",
-  subtitle: "Offizieller Filmkatalog · Browser",
-  description: "Öffnet den tamilischen Filmkatalog von Einthusan im Browser."
+  subtitle: "Offizieller Filmkatalog",
+  description: "Öffnet den tamilischen Filmkatalog von Einthusan im Vollbild in TV-One. Beim nächsten Mal geht es auf der zuletzt besuchten Seite weiter."
 };
 
 var COLLECTIONS = [
@@ -73,7 +73,9 @@ function loadPlaylist(collection) {
 var plugin = {
   home: function () {
     return [
-      { title: "Tamilische Filme", items: COLLECTIONS.filter(function (entry) { return entry.films; }).map(collectionItem).concat([EINTHUSAN_ITEM]) },
+      // Eigene Reihe, damit Einthusan auf der Startseite direkt sichtbar ist
+      { title: "Einthusan", items: [EINTHUSAN_ITEM] },
+      { title: "Tamilische Filme", items: COLLECTIONS.filter(function (entry) { return entry.films; }).map(collectionItem) },
       { title: "Tamilische Serien auf YouTube", items: COLLECTIONS.filter(function (entry) { return !entry.films; }).map(collectionItem) }
     ];
   },

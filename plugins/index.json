@@ -20,10 +20,10 @@
     {
       "id": "tamil-youtube",
       "name": "Tamilische Filme und Serien",
-      "version": 2,
+      "version": 4,
       "script": "tamil-youtube.js",
-      "description": "Ayngaran und VikatanTV auf YouTube. Der offizielle Einthusan-Filmkatalog öffnet sich im Browser.",
-      "sha256": "50c1d73c7032b57b3734b82fa553f727d1653fb22d946db99229a2ee746dda2e"
+      "description": "Ayngaran und VikatanTV auf YouTube, direkt in TV-One. Der offizielle Einthusan-Filmkatalog öffnet sich im Vollbild in der App.",
+      "sha256": "0e81e505f8efec7049c5035a70677e02150b5d19206c24fb6457ae193f776495"
     },
     {
       "id": "demo-open-movies",
