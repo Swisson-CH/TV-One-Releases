@@ -284,7 +284,7 @@
     {
       "id": "xship",
       "name": "xShip",
-      "version": 2,
+      "version": 3,
       "script": "xship.js",
       "description": "xShip-Anbietersuche mit Vavoo, AniWorld, MoFlix und weiteren Anbietern. Vavoo benötigt einen TMDb-v3-API-Schlüssel; Playmate- und FileLions-Streams werden direkt aufgelöst.",
       "settings": [
@@ -294,15 +294,15 @@
           "hint": "Wird für die TMDb-Suche von Vavoo verwendet. Bei anderen xShip-Anbietern leer lassen."
         }
       ],
-      "sha256": "b309bb02c9076b909ee97f97d9cc632c4e0c0f0c58bbabcece7be50f0a2d7832"
+      "sha256": "279c32e93f5f3432d1ece99fc9b4d5b43a49bc626a84f69a9ec3710f5c928ff4"
     },
     {
       "id": "xvault",
       "name": "xVAULT",
-      "version": 3,
+      "version": 4,
       "script": "xvault.js",
       "description": "xVAULT-Anbietersuche mit BS.to, Nox, MoFlix und weiteren Anbietern. BS.to unterstützt Seriensuche, Staffeln und Folgen.",
-      "sha256": "35a6dac1719a2862982ffb231ca7833b85d0fb9e1ec1f60cd3e847601d7bbd19"
+      "sha256": "18ad6ef52fc1303682c69ff09ea637c04d8a79e780fba37abf19a31634796b37"
     }
   ]
 }

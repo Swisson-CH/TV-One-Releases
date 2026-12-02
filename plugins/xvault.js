@@ -11,7 +11,7 @@ var VAULT_PROVIDERS = [
   { id: "filmo", name: "Filmo", host: "filmo.to", search: "/search?q={q}", kind: "both" },
   { id: "filmpalast", name: "Filmpalast", host: "filmpalast.to", search: "/search/title/{q}", kind: "movie" },
   { id: "filmpro", name: "FilmPalast Pro", host: "filmpalast.mobi", search: "/?story={q}&do=search&subaction=search&titleonly=3", kind: "movie" },
-  { id: "hdfilme", name: "HD Filme", host: "www.hdfilme-tv.co", search: "/index.php?do=search&subaction=search&story={q}", kind: "movie" },
+  { id: "hdfilme", name: "HD Filme", host: "www.hdfilme-tv.co", detail: /\/\d+-[^\/]+\.html$/i, search: "/index.php?do=search&subaction=search&story={q}", kind: "movie" },
   { id: "huhu", name: "OHA", host: "oha.to", search: "/?s={q}", kind: "both" },
   { id: "kinoger", name: "Kinoger", host: "kinoger.bar", search: "/?s={q}", kind: "movie" },
   { id: "kinokiste", name: "Kinokiste", host: "kinokiste.club", search: "/?s={q}", kind: "movie" },
@@ -113,7 +113,7 @@ function vaultHtmlItems(provider, html, query, seriesList) {
     if (!target || !title || title.length < 2 || title.length > 160 || /^(mehr|details|ansehen|watch|login|anmelden|startseite|weiter|zurück)$/i.test(title)) continue;
     if (title.toLowerCase().indexOf(query.toLowerCase()) < 0 && !/search|result|film|serie|episode|watch/i.test(target.replace(/^https?:\/\/[^/]+/i, ""))) continue;
     if (/\.(?:css|js|png|jpe?g|gif|svg|woff2?)(?:[?#]|$)/i.test(target) || /\/tag\/|\/category\//i.test(target)) continue;
-    if (seen[target]) continue;
+    if (seen[target] || (provider.detail && !provider.detail.test(target.replace(/^https?:\/\/[^/]+/i, "")))) continue;
     seen[target] = true;
     var image = /<img\b[^>]*>/i.exec(markup);
     var poster = image ? media.attr(image[0], "data-src") || media.attr(image[0], "src") : "";
@@ -310,11 +310,11 @@ function vaultEpisodeStreams(provider, pageUrl) {
   var seen = Object.create(null);
   streams.forEach(function (stream) { seen[stream.url] = true; });
   function appendEmbeds(document, baseUrl, title) {
-    var iframe = /<iframe\b[^>]*\bsrc\s*=\s*(["'])(.*?)\1/gi;
+    var iframe = /(?:<iframe\b[^>]*\bsrc|\bdata-link)\s*=\s*(["'])(.*?)\1/gi;
     var found;
     while ((found = iframe.exec(document)) && streams.length < 8) {
       var embed = media.url(found[2], baseUrl);
-      if (!embed || /recaptcha|doubleclick|adsystem/i.test(embed)) continue;
+      if (!embed || /recaptcha|doubleclick|adsystem|youtube\.com|youtu\.be/i.test(embed)) continue;
       var resolved = vaultPlaymateStreams(embed);
       if (resolved.length) {
         resolved.forEach(function (stream) { if (!seen[stream.url] && streams.length < 8) { stream.title = title; seen[stream.url] = true; streams.push(stream); } });
