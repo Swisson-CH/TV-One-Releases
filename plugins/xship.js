@@ -4,9 +4,9 @@ var SHIP_PROVIDERS = [
   { id: "einschalten", name: "Einschalten", host: "einschalten.in", search: "/search?query={q}", kind: "both" },
   { id: "filmpalast", name: "Filmpalast", host: "filmpalast.to", search: "/search/title/{q}", kind: "movie" },
   { id: "filmpro", name: "FilmPalast Pro", host: "www.filmpalast.pro", search: "/?story={q}&do=search&subaction=search&titleonly=3", kind: "movie" },
-  { id: "hdfilme", name: "HD Filme", host: "hdfilme.legal", search: "/index.php?do=search&subaction=search&story={q}", kind: "movie" },
+  { id: "hdfilme", name: "HD Filme", host: "www.hdfilme-tv.co", search: "/index.php?do=search&subaction=search&story={q}", kind: "movie" },
   { id: "kinoger", name: "Kinoger", host: "kinoger.com", search: "/?s={q}", kind: "movie" },
-  { id: "kinokiste", name: "Kinokiste", host: "kkiste-io.top", search: "/?do=search&subaction=search&titleonly=3&story={q}", kind: "movie" },
+  { id: "kinokiste", name: "Kinokiste", host: "kinokiste.club", search: "/?do=search&subaction=search&titleonly=3&story={q}", kind: "movie" },
   { id: "kinox", name: "KinoX", host: "kinoz.to", search: "/Search.html?q={q}", kind: "both" },
   { id: "kkiste", name: "KKiste", host: "kkiste-to.com", search: "/?s={q}", kind: "movie" },
   { id: "megakino", name: "Megakino", host: "megakino.live", search: "/?s={q}", kind: "movie" },
@@ -14,8 +14,8 @@ var SHIP_PROVIDERS = [
   { id: "movie2k", name: "Movie2K", host: "movie2k.ch", search: "/data/browse/?lang=2&keyword={q}&year=&rating=&votes=&genre=&country=&cast=&directors=&type=movie&order_by=&page=1", kind: "movie", json: true },
   { id: "movie4k", name: "Movie4K", host: "movie4k-to.cfd", search: "/index.php?story={q}&do=search&subaction=search&titleonly=3", kind: "movie" },
   { id: "netzkino", name: "Netzkino", host: "www.netzkino.de", api: "https://api.netzkino.de.simplecache.net/capi-2.0a", kind: "movie", special: "netzkino" },
-  { id: "serienstream", name: "SerienStream", host: "s.to", search: "/suche?term={q}", kind: "series" },
-  { id: "streamcloud", name: "Streamcloud", host: "streamcloud.plus", search: "/index.php?story={q}&do=search&subaction=search", kind: "both" },
+  { id: "serienstream", name: "SerienStream", host: "serienstream.to", search: "/suche?term={q}", kind: "series" },
+  { id: "streamcloud", name: "Streamcloud", host: "streamcloud.date", search: "/index.php?story={q}&do=search&subaction=search", kind: "both" },
   { id: "aniworld", name: "AniWorld", host: "aniworld.to", search: "/api/search/suggest?term={q}", kind: "series", json: true, special: "aniworld" },
   { id: "vavoo", name: "Vavoo", host: "vavoo.to", kind: "both", special: "vavoo" }
 ];

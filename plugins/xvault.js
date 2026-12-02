@@ -10,14 +10,14 @@ var VAULT_PROVIDERS = [
   { id: "filmfans", name: "Filmfans", host: "filmfans.org", search: "/?s={q}", kind: "movie" },
   { id: "filmo", name: "Filmo", host: "filmo.to", search: "/search?q={q}", kind: "both" },
   { id: "filmpalast", name: "Filmpalast", host: "filmpalast.to", search: "/search/title/{q}", kind: "movie" },
-  { id: "filmpro", name: "FilmPalast Pro", host: "www.filmpalast.pro", search: "/?story={q}&do=search&subaction=search&titleonly=3", kind: "movie" },
-  { id: "hdfilme", name: "HD Filme", host: "hdfilme.garden", search: "/index.php?do=search&subaction=search&story={q}", kind: "movie" },
+  { id: "filmpro", name: "FilmPalast Pro", host: "filmpalast.mobi", search: "/?story={q}&do=search&subaction=search&titleonly=3", kind: "movie" },
+  { id: "hdfilme", name: "HD Filme", host: "www.hdfilme-tv.co", search: "/index.php?do=search&subaction=search&story={q}", kind: "movie" },
   { id: "huhu", name: "OHA", host: "oha.to", search: "/?s={q}", kind: "both" },
-  { id: "kinoger", name: "Kinoger", host: "kinoger.fun", search: "/?s={q}", kind: "movie" },
-  { id: "kinokiste", name: "Kinokiste", host: "kinokiste.eu", search: "/?s={q}", kind: "movie" },
+  { id: "kinoger", name: "Kinoger", host: "kinoger.bar", search: "/?s={q}", kind: "movie" },
+  { id: "kinokiste", name: "Kinokiste", host: "kinokiste.club", search: "/?s={q}", kind: "movie" },
   { id: "kinox", name: "KinoX", host: "www12.kinoz.to", search: "/Search.html?q={q}", kind: "both" },
   { id: "kkiste", name: "KKiste", host: "kkiste.eu", search: "/?s={q}", kind: "movie" },
-  { id: "megakino", name: "Megakino", host: "megakino.live", search: "/index.php?do=search&subaction=search&story={q}", kind: "movie" },
+  { id: "megakino", name: "Megakino", host: "megakino30.com", search: "/index.php?do=search&subaction=search&story={q}", kind: "movie" },
   { id: "moflix", name: "MoFlix", host: "moflix-stream.xyz", search: "/api/v1/search/{q}?query={q}&limit=8", kind: "both", json: true },
   { id: "movie2k", name: "Movie2K", host: "movie2k.ch", search: "/data/browse/?lang=2&keyword={q}&year=&rating=&votes=&genre=&country=&cast=&directors=&type=movie&order_by=&page=1", kind: "movie", json: true },
   { id: "movie2k2", name: "Movie2K 2", host: "movie2k.cx", search: "/search?q={q}", kind: "both" },
@@ -200,9 +200,12 @@ function vaultBstoStreams(provider, episodeUrl) {
   var seen = Object.create(null);
   var links = /<a\b[^>]*href=["']([^"']+)["'][^>]*>/gi;
   var match;
+  var current = /^https?:\/\/[^/]+\/(serie\/[^/?#]+\/\d+\/\d+-[^/?#]+\/[a-z]{2})/i.exec(episodeUrl);
+  var prefix = current ? current[1].toLowerCase() + "/" : "";
   while ((match = links.exec(html)) && output.length < 8) {
     var href = match[1];
     if (!/^(?:\/)?serie\/[^/?#]+\/\d+\/\d+-[^/?#]+\/[a-z]{2}\/[a-z0-9_-]+\/?$/i.test(href)) continue;
+    if (prefix && href.replace(/^\//, "").toLowerCase().indexOf(prefix) !== 0) continue;
     var target = vaultPageUrl(provider, href);
     if (!target || seen[target]) continue;
     seen[target] = true;
@@ -211,6 +214,7 @@ function vaultBstoStreams(provider, episodeUrl) {
       if (!seen[stream.url] && output.length < 8) { seen[stream.url] = true; output.push(stream); }
     });
   }
+  if (!output.length) throw new Error("BS.to schützt die Hoster-Links mit einem reCAPTCHA. Für diese Folge ist keine direkte Wiedergabe möglich – bitte eine andere Quelle (z. B. SerienStream oder AniWorld) verwenden.");
   return output;
 }
 
