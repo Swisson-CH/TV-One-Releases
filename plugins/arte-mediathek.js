@@ -3,7 +3,9 @@ var ARTE = "https://www.arte.tv";
 var ARTE_PLAYER = "https://api.arte.tv/api/player/v2/config/de/";
 var ARTE_CATALOGUES = {
   "arte-films": "/de/videos/kino/filme/",
-  "arte-series": "/de/videos/fernsehfilme-und-serien/serien/"
+  "arte-series": "/de/videos/fernsehfilme-und-serien/serien/",
+  "arte-science": "/de/videos/wissenschaft/",
+  "arte-history": "/de/videos/geschichte/"
 };
 var arteCatalogueCache = Object.create(null);
 var arteItems = Object.create(null);
@@ -72,7 +74,9 @@ var plugin = {
   home: function () {
     return [{ title: "ARTE Mediathek", items: [
       { id: "arte-films", title: "Filme", type: "folder" },
-      { id: "arte-series", title: "Serien", type: "folder" }
+      { id: "arte-series", title: "Serien", type: "folder" },
+      { id: "arte-science", title: "Wissenschaft", type: "folder" },
+      { id: "arte-history", title: "Geschichte", type: "folder" }
     ] }];
   },
   browse: function (id) {

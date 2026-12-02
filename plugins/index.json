@@ -4,10 +4,10 @@
     {
       "id": "arte-mediathek",
       "name": "ARTE Mediathek",
-      "version": 1,
+      "version": 2,
       "script": "arte-mediathek.js",
       "description": "Die deutschsprachige Film- und Serienauswahl von ARTE mit TV-One-Wiedergabe.",
-      "sha256": "285e121f6187c9249e19094ac7ee06b161eb48b8b00ae151c7bb03951742cbb0"
+      "sha256": "65986c952f8d64cdefca873fd2403862d3ba47a8dce185e7d406579fbec05427"
     },
     {
       "id": "zdf-mediathek",
@@ -16,6 +16,14 @@
       "script": "zdf-mediathek.js",
       "description": "ZDF-Filme, Serien mit Staffeln und Folgen sowie Suche und Wiedergabe in TV-One.",
       "sha256": "78239087a7f46ec55d8e66cb2a6b927a18cd736b2f0bf829ac32c91f0766b4f7"
+    },
+    {
+      "id": "3sat-mediathek",
+      "name": "3sat Mediathek",
+      "version": 2,
+      "script": "3sat-mediathek.js",
+      "description": "Kultur, Dokumentationen und Wissen von 3sat mit Suche und Wiedergabe in TV-One.",
+      "sha256": "fc6aa2043f3ce38a32671111a76de8e94ded8af601c5f989e42483232ce109ad"
     },
     {
       "id": "tamil-youtube",
