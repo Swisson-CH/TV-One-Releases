@@ -280,6 +280,29 @@
       "script": "tamilgun.js",
       "description": "Tamilische Filme und Serien von TamilGun (mit schriftlicher Erlaubnis): Kategorien, Suche und Wiedergabe im eigenen Player.",
       "sha256": "47a333da156e147a53d83037972ca50e613ae80eff101ddcfb87ff4775031771"
+    },
+    {
+      "id": "xship",
+      "name": "xShip",
+      "version": 1,
+      "script": "xship.js",
+      "description": "xShip-Anbietersuche mit Vavoo, AniWorld, MoFlix und weiteren Anbietern. Vavoo benötigt einen TMDb-v3-API-Schlüssel; Playmate- und FileLions-Streams werden direkt aufgelöst.",
+      "settings": [
+        {
+          "key": "tmdbApiKey",
+          "label": "TMDb-API-Schlüssel (v3)",
+          "hint": "Wird für die TMDb-Suche von Vavoo verwendet. Bei anderen xShip-Anbietern leer lassen."
+        }
+      ],
+      "sha256": "50b82f6354c0b1e74664cd0d99a543c83d9d0cce8ab6ef4aa88e99c3159e8c18"
+    },
+    {
+      "id": "xvault",
+      "name": "xVAULT",
+      "version": 2,
+      "script": "xvault.js",
+      "description": "xVAULT-Anbietersuche mit BS.to, Nox, MoFlix und weiteren Anbietern. BS.to unterstützt Seriensuche, Staffeln und Folgen.",
+      "sha256": "4f505de500159d50047e0eea4b84dd2255bf8f2eed23deede3ea18e5241bdbce"
     }
   ]
 }
